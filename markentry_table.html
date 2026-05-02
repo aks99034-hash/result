@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mark Entry Table</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    padding: 15px;
+    margin: 0;
+}
+
+.header-info {
+    margin-bottom: 15px;
+    border-bottom: 2px solid black;
+    padding-bottom: 10px;
+    font-weight: bold;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 95%;
+    border-collapse: collapse;
+    border: 1px solid black;
+}
+
+th, td {
+    border: 1px solid black;
+    text-align: center;
+}
+
+.student-name-header {
+    background: orange;
+    padding: 10px;
+}
+
+.col-sn { width: 50px; }
+.col-marks { width: 80px;}
+
+input {
+    width: 98%;
+    border: none;
+    text-align: left;
+    padding: 6px;
+
+    border: 1px solid black;
+}
+
+.footer-actions {
+    margin-top: 20px;
+    text-align: center;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.btn-submit { background: green; color: white; }
+.btn-add { background: blue; color: white; }
+
+</style>
+</head>
+
+<body>
+
+<div class="header-info">
+    Teacher: <span id="displayTeacher"></span> |
+    Class: <span id="displayClass"></span> |
+    Subject: <span id="displaySubject"></span>
+</div>
+
+<div class="table-container">
+<table>
+<thead>
+<tr>
+    <th class="col-sn">S.N</th>
+    <th class="student-name-header">Student Name</th>
+    <th class="col-marks">TH</th>
+    <th class="col-marks">PR</th>
+</tr>
+</thead>
+
+<tbody id="tableBody"></tbody>
+</table>
+</div>
+
+<div class="footer-actions">
+    <button onclick="history.back()">Go Back</button>
+    <button class="btn-add" onclick="addRow()">Add Extra Student</button>
+    <button class="btn-submit" onclick="submitMarks()">Submit Marks</button>
+</div>
+
+<script>
+
+// 🔴 CHANGE THIS (IMPORTANT)
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby3Um_8gt9WNcqN667Z6M1EjXAT6SxIcM2-4xLGnXNc97DP9yUqqRakUD6tDWgE7Em7/exec";
+
+
+// Student Data
+const studentData = {
+    "Class 10": ["Ritish Sah", "Sita Sharma", "Ram Thapa"],
+    "Class 8": ["Hari BK", "Gita Rai"]
+};
+
+
+// Load Page
+window.onload = function() {
+
+    const teacher = localStorage.getItem("teacherName") || "";
+    const className = localStorage.getItem("selectedClass") || "";
+    const subject = localStorage.getItem("selectedSubject") || "";
+
+    document.getElementById("displayTeacher").innerText = teacher;
+    document.getElementById("displayClass").innerText = className;
+    document.getElementById("displaySubject").innerText = subject;
+
+    if (!className || !subject) {
+        alert("❌ Missing Class or Subject. Go back!");
+        return;
+    }
+
+    loadStudents(className);
+};
+
+
+// Load Students
+function loadStudents(className) {
+
+    const table = document.getElementById("tableBody");
+    table.innerHTML = "";
+
+    const students = studentData[className] || [];
+
+    if (students.length === 0) {
+        table.innerHTML = `<tr><td colspan="4">No students found</td></tr>`;
+        return;
+    }
+
+    students.forEach((name, i) => {
+        table.innerHTML += `
+        <tr>
+            <td>${i+1}</td>
+            <td><input type="text" value="${name}"></td>
+            <td><input type="number"></td>
+            <td><input type="number"></td>
+        </tr>`;
+    });
+}
+
+
+// Add Row
+function addRow() {
+    const table = document.getElementById("tableBody");
+    const count = table.rows.length + 1;
+
+    table.innerHTML += `
+    <tr>
+        <td>${count}</td>
+        <td><input type="text" placeholder="New Student"></td>
+        <td><input type="number"></td>
+        <td><input type="number"></td>
+    </tr>`;
+}
+
+
+// ✅ FINAL SUBMIT (FIXED)
+function submitMarks() {
+
+    const subject = localStorage.getItem("selectedSubject");
+    const className = localStorage.getItem("selectedClass");
+
+    if (!subject || !className) {
+        alert("❌ Missing subject or class");
+        return;
+    }
+
+    const rows = document.querySelectorAll("#tableBody tr");
+
+    let students = [];
+
+    rows.forEach(row => {
+        const inputs = row.querySelectorAll("input");
+
+        const name = inputs[0].value.trim();
+        const th = inputs[1].value || 0;
+        const pr = inputs[2].value || 0;
+
+        if (name !== "") {
+            students.push({ name, th, pr });
+        }
+    });
+
+    const data = {
+        className: className,
+        section: "A",
+        subject: subject,
+        students: students
+    };
+
+    console.log("📤 Sending:", data);
+
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    })
+    .then(() => {
+        alert("✅ Marks Saved!");
+    })
+    .catch(error => {
+        console.error("❌ ERROR:", error);
+    });
+}
+
+</script>
+
+</body>
+</html>

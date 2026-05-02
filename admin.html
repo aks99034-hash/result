@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+
+
+
+
+<html>
+<head>
+  <title>Admin Login</title>
+</head>
+<body>
+
+<h2>Admin Login</h2>
+
+<input type="email" id="email" placeholder="Email"><br><br>
+<input type="password" id="password" placeholder="Password"><br><br>
+
+<button onclick="login()">Login</button>
+
+<p id="msg"></p>
+
+<script>
+function login() {
+  const data = new URLSearchParams();
+  data.append("action", "adminLogin");
+  data.append("email", document.getElementById("email").value);
+  data.append("password", document.getElementById("password").value);
+
+  fetch("https://script.google.com/macros/s/AKfycbzhI9ZKqwSgMHnPXNuzMdQUJ79TMKfkZXSe4WZQP4VoHzecqLL7aSLsupSFmVFw7ZDEkQ/exec", {
+    method: "POST",
+    body: data,
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded"
+    }
+  })
+  .then(res => res.json())
+  .then(data => {
+    console.log("Actual Data:", data);
+
+    if (data.result === "Admin Success") {
+      sessionStorage.setItem("adminLoggedIn", "true");
+      window.location.href = "admin1.html";
+    } else {
+      document.getElementById("msg").innerText = data.result;
+    }
+  });
+}
+</script>
+
+</body>
+</html>

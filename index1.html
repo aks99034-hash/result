@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Teacher Entry</title>
+
+<style>
+body { font-family: Arial; padding:20px; background:#fff9e6; }
+.container { max-width:500px; margin:auto; }
+input, select, button { width:100%; padding:10px; margin-top:10px; }
+button { background:green; color:white; border:none; }
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Teacher Portal</h2>
+
+<input id="teacherName" placeholder="Teacher Name">
+<input id="teacherEmail" placeholder="Email">
+
+<select id="classSelect">
+<option value="">-- Select Class --</option>
+<option value="Class 10">Class 10</option>
+<option value="Class 9">Class 9</option>
+<option value="Class 8">Class 8</option>
+<option value="Class 7">Class 7</option>
+<option value="Class 6">Class 6</option>
+<option value="Class 5A">Class 5A</option>
+<option value="Class 5B">Class 5B</option>
+<option value="Class 4A">Class 4A</option>
+<option value="Class 4B">Class 4B</option>
+<option value="Class 3A">Class 3A</option>
+<option value="Class 3B">Class 3B</option>
+<option value="Class 2A">Class 2A</option>
+<option value="Class 2B">Class 2B</option>
+<option value="Class 1A">Class 1A</option>
+<option value="Class 1B">Class 1B</option>
+<option value="Class UKG A">Class UKG A</option>
+<option value="Class UKG B">Class UKG B</option>
+<option value="Class LKG A">Class LKG A</option>
+<option value="Class LKG B">Class LKG B</option>
+<option value="Class NUR A">Class NUR A</option>
+<option value="Class NUR B">Class NUR B</option>
+<option value="Class PlayGroup">Class PlayGroup</option>
+</select>
+
+<select id="subjectSelect">
+<option value="">-- Select Subject --</option>
+</select>
+
+<button onclick="loadPage()">Load Subject</button>
+
+</div>
+
+<script>
+
+// ✅ GET ELEMENTS (IMPORTANT FIX)
+const teacherName = document.getElementById("teacherName");
+const teacherEmail = document.getElementById("teacherEmail");
+const classSelect = document.getElementById("classSelect");
+const subjectSelect = document.getElementById("subjectSelect");
+
+
+// ✅ SUBJECT MAP (COMPLETE)
+const subjectMap = {
+  "Class 10":["English","Math","Science","Computer"],
+  "Class 9":["English","Math","Science","Computer"],
+  "Class 8":["English","Math","Science","Computer"],
+  "Class 7":["English","Math","Science","Computer"],
+  "Class 6":["English","Math","Science","Computer"],
+
+  "Class 5A":["English","Math","Science","Computer"],
+  "Class 5B":["English","Math","Science","Computer"],
+
+  "Class 4A":["English","Math","Science"],
+  "Class 4B":["English","Math","Science"],
+
+  "Class 3A":["English","Math"],
+  "Class 3B":["English","Math"],
+
+  "Class 2A":["English","Math"],
+  "Class 2B":["English","Math"],
+
+  "Class 1A":["English","Math"],
+  "Class 1B":["English","Math"],
+
+  "Class UKG A":["English","Math","GK"],
+  "Class UKG B":["English","Math","GK"],
+
+  "Class LKG A":["English","Math"],
+  "Class LKG B":["English","Math"],
+
+  "Class NUR A":["Activity"],
+  "Class NUR B":["Activity"],
+
+  "Class PlayGroup":["Activity"]
+};
+
+
+// ✅ LOAD SUBJECTS
+classSelect.addEventListener("change", function() {
+
+    subjectSelect.innerHTML = '<option value="">-- Select Subject --</option>';
+
+    let subs = subjectMap[classSelect.value] || [];
+
+    subs.forEach(sub => {
+        let option = document.createElement("option");
+        option.value = sub;
+        option.textContent = sub;
+        subjectSelect.appendChild(option);
+    });
+});
+
+
+// ✅ GO TO NEXT PAGE
+function loadPage(){
+
+    if(!teacherName.value || !teacherEmail.value || !classSelect.value || !subjectSelect.value){
+        alert("❌ Please fill all fields");
+        return;
+    }
+
+    // ✅ SAVE DATA
+    localStorage.setItem("teacherName", teacherName.value);
+    localStorage.setItem("teacherEmail", teacherEmail.value);
+    localStorage.setItem("selectedClass", classSelect.value);
+    localStorage.setItem("selectedSubject", subjectSelect.value);
+
+    console.log("Saved Data:",
+        teacherName.value,
+        classSelect.value,
+        subjectSelect.value
+    );
+
+    // ✅ REDIRECT
+    window.location.href = "markentry_table.html";
+}
+
+</script>
+
+</body>
+</html>

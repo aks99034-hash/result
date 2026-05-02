@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 10px;
+      cursor: pointer;
+    }
+
+    table {
+      margin: auto;
+      border-collapse: collapse;
+      width: 80%;
+      margin-top: 20px;
+    }
+
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+    }
+
+    th {
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>Admin Dashboard</h2>
+
+<!-- Buttons -->
+<button onclick="loadPending()">New Requests</button>
+<button onclick="loadApproved()">Users</button>
+
+<!-- Table -->
+<table id="table">
+  <tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Action</th>
+  </tr>
+</table>
+
+<script>
+
+const url = "https://script.google.com/macros/s/AKfycbzhI9ZKqwSgMHnPXNuzMdQUJ79TMKfkZXSe4WZQP4VoHzecqLL7aSLsupSFmVFw7ZDEkQ/exec";
+
+// 🟡 LOAD PENDING USERS
+function loadPending() {
+  let data = new FormData();
+  data.append("action", "getPending");
+
+  fetch(url, { method: "POST", body: data })
+    .then(res => res.text())
+    .then(res => {
+      let users = JSON.parse(res);
+
+      let html = `
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Action</th>
+        </tr>`;
+
+      if (users.length === 0) {
+        html += `<tr><td colspan="3">No Pending Requests</td></tr>`;
+      }
+
+      users.forEach(u => {
+        html += `
+        <tr>
+          <td>${u.name}</td>
+          <td>${u.email}</td>
+          <td>
+            <button onclick="approveUser(${u.row})">Approve</button>
+            <button onclick="deleteUser(${u.row})">Delete</button>
+          </td>
+        </tr>`;
+      });
+
+      document.getElementById("table").innerHTML = html;
+    });
+}
+
+// 🟢 LOAD APPROVED USERS
+function loadApproved() {
+  let data = new FormData();
+  data.append("action", "getApproved");
+
+  fetch(url, { method: "POST", body: data })
+    .then(res => res.text())
+    .then(res => {
+      let users = JSON.parse(res);
+
+      let html = `
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Action</th>
+        </tr>`;
+
+      if (users.length === 0) {
+        html += `<tr><td colspan="3">No Approved Users</td></tr>`;
+      }
+
+      users.forEach(u => {
+        html += `
+        <tr>
+          <td>${u.name}</td>
+          <td>${u.email}</td>
+          <td>
+            <button onclick="deleteUser(${u.row})">Delete</button>
+          </td>
+        </tr>`;
+      });
+
+      document.getElementById("table").innerHTML = html;
+    });
+}
+
+// ✅ APPROVE USER
+function approveUser(row) {
+  let data = new FormData();
+  data.append("action", "approveUser");
+  data.append("row", row);
+
+  fetch(url, { method: "POST", body: data })
+    .then(res => res.text())
+    .then(() => {
+      alert("User Approved");
+      loadPending();
+    });
+}
+
+// ❌ DELETE USER
+function deleteUser(row) {
+  if (!confirm("Are you sure?")) return;
+
+  let data = new FormData();
+  data.append("action", "deleteUser");
+  data.append("row", row);
+
+  fetch(url, { method: "POST", body: data })
+    .then(res => res.text())
+    .then(() => {
+      alert("User Deleted");
+      loadPending();
+      loadApproved();
+    });
+}
+
+</script>
+
+</body>
+</html>

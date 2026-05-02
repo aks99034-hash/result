@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+</head>
+<body>
+
+<h2>Register</h2>
+
+<input type="text" id="name" placeholder="Name"><br><br>
+<input type="email" id="email" placeholder="Email"><br><br>
+<input type="password" id="password" placeholder="Password"><br><br>
+
+<button onclick="register()">Register</button>
+
+<p id="msg"></p>
+
+<script>
+function register() {
+  var data = new FormData();
+  data.append("action", "register");
+  data.append("name", document.getElementById("name").value);
+  data.append("email", document.getElementById("email").value);
+  data.append("password", document.getElementById("password").value);
+
+  fetch("https://script.google.com/macros/s/AKfycbzhI9ZKqwSgMHnPXNuzMdQUJ79TMKfkZXSe4WZQP4VoHzecqLL7aSLsupSFmVFw7ZDEkQ/exec", {
+    method: "POST",
+    body: data
+  })
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("msg").innerText = data;
+  });
+}
+</script>
+
+</body>
+</html>

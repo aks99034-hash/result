@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+</head>
+<body>
+
+<h2>Login</h2>
+
+<input type="email" id="email" placeholder="Email"><br><br>
+<input type="password" id="password" placeholder="Password"><br><br>
+
+<button onclick="login()">Login</button>
+
+<p id="msg"></p>
+
+<script>
+function login() {
+  var data = new FormData();
+  data.append("action", "login");
+  data.append("email", document.getElementById("email").value);
+  data.append("password", document.getElementById("password").value);
+
+  fetch("https://script.google.com/macros/s/AKfycbzhI9ZKqwSgMHnPXNuzMdQUJ79TMKfkZXSe4WZQP4VoHzecqLL7aSLsupSFmVFw7ZDEkQ/exec", {
+    method: "POST",
+    body: data
+  })
+.then(res => res.json())
+.then(data => {
+  console.log("Response:", data);
+
+  document.getElementById("msg").innerText = data.result;
+
+  if (data.result === "Login Success") {
+    window.location.href = "index1.html";
+  }
+});
+}
+</script>
+
+</body>
+</html>

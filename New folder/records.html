@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Master Ledger</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; padding: 10px; margin: 0; }
+        .container { overflow-x: auto; }
+        h2 { text-align: center; margin-bottom: 5px; }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px; /* Smaller font for large tables */
+            min-width: 1000px; /* Ensure table doesn't crush */
+        }
+
+        th, td {
+            border: 1px solid #000;
+            text-align: center;
+            padding: 5px;
+        }
+
+        .student-name-col {
+            background-color: #ed7d31;
+            color: black;
+            text-align: left;
+            min-width: 150px;
+        }
+
+        th { background-color: #f2f2f2; font-weight: bold; }
+        .subject-header { text-transform: uppercase; }
+        
+        .btn-container { margin: 20px 0; display: flex; gap: 10px; justify-content: center; }
+        .btn { padding: 10px 20px; cursor: pointer; border-radius: 4px; border: 1px solid #ccc; font-weight: bold; }
+
+        @media print {
+            .btn-container { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <h2 id="classTitle">CLASS : LOADING...</h2>
+    
+    <div class="container">
+        <table id="masterTable">
+            <thead>
+                <tr id="subjectRow">
+                    <th rowspan="2">S.N</th>
+                    <th rowspan="2" class="student-name-col">STUDENT NAME</th>
+                    </tr>
+                <tr id="thPrRow">
+                    </tr>
+            </thead>
+            <tbody id="masterBody">
+                </tbody>
+        </table>
+    </div>
+
+    <div class="btn-container">
+        <button class="btn" onclick="window.location.href='index.html'">Add More Marks</button>
+        <button class="btn" onclick="window.print()">Print Ledger</button>
+        <button class="btn" onclick="localStorage.clear(); location.reload();" style="color: red;">Clear All Records</button>
+    </div>
+
+    <script>
+        const subjectsList = ["English", "Nepali", "Math", "Science", "Social", "Computer", "G.K", "Conversation"];
+
+        window.onload = function() {
+            const className = localStorage.getItem("selectedClass") || "ONE";
+            document.getElementById('classTitle').innerText = "CLASS : " + className;
+
+            // 1. Build Headers
+            const subjectRow = document.getElementById('subjectRow');
+            const thPrRow = document.getElementById('thPrRow');
+            
+            subjectsList.forEach(sub => {
+                subjectRow.innerHTML += `<th colspan="2" class="subject-header">${sub}</th>`;
+                thPrRow.innerHTML += `<th>TH</th><th>PR</th>`;
+            });
+
+            // 2. Collect All Data
+            let masterData = {}; // Format: { "Student Name": { "Math": {th: 40, pr: 48}, "Science": {...} } }
+
+            subjectsList.forEach(sub => {
+                const key = `marks_${className}_${sub}`;
+                const saved = JSON.parse(localStorage.getItem(key)) || [];
+                
+                saved.forEach(entry => {
+                    if (!masterData[entry.name]) masterData[entry.name] = {};
+                    masterData[entry.name][sub] = { th: entry.th, pr: entry.pr };
+                });
+            });
+
+            // 3. Render Table Rows
+            const body = document.getElementById('masterBody');
+            let sn = 1;
+
+            for (let student in masterData) {
+                let rowHtml = `<tr>
+                    <td>${sn++}</td>
+                    <td class="student-name-col">${student}</td>`;
+                
+                subjectsList.forEach(sub => {
+                    const marks = masterData[student][sub] || { th: "", pr: "" };
+                    rowHtml += `<td>${marks.th}</td><td>${marks.pr}</td>`;
+                });
+
+                rowHtml += `</tr>`;
+                body.innerHTML += rowHtml;
+            }
+        };
+    </script>
+</body>
+</html>
