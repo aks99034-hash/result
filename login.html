@@ -1,13 +1,114 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Login</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mero Result - Layout</title>
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+
 </head>
+
 <body>
 
-<h2>Login</h2>
+  <!-- TOP HEADER -->
+  <div class="top-bar">
+    <div class="top-left">
+      <div class="top-item">
+        <i class="fa-solid fa-mobile-screen-button"></i>
+        <span>+977 9861348563</span>
+      </div>
+      <div class="top-item">
+        <i class="fa-regular fa-envelope"></i>
+        <span>arjun99034@gmail.com</span>
+      </div>
+      <div class="top-item">
+        <i class="fa-regular fa-clock"></i>
+        <span>Sun to Fri Open: 24 Hours</span>
+      </div>
+    </div>
+    <div class="top-right">
+      <div class="social-icons">
+        <i class="fa-brands fa-facebook-f"></i>
+        <i class="fa-brands fa-x-twitter"></i>
+        <i class="fa-brands fa-instagram"></i>
+        <i class="fa-brands fa-linkedin-in"></i>
+      </div>
+    </div>
+  </div>
 
-<input type="email" id="email" placeholder="Email"><br><br>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    
+    <!-- Permanent Header row for mobile screens -->
+    <div class="nav-header">
+      <div class="logo">
+        <i class="fa-solid fa-graduation-cap"></i>
+        MERO RESULT
+      </div>
+
+      <div class="menu-toggle" id="menuToggle">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+    </div>
+
+    <!-- Toggle Content Area -->
+    <div class="nav-container" id="navContainer">
+      <div class="nav-links-wrapper">
+          <a href="index.html">Home</a>
+          <a href="login.html">Mark Entry</a>
+
+          <!-- First Dropdown -->
+          <div class="dropdown">
+              <button class="dropbtn">Services <i class="fa-solid fa-chevron-down" style="font-size: 11px; margin-left: 5px;"></i></button>
+              <div class="dropdown-content">
+                  <a href="#web">Web Development</a>
+                  <a href="#app">App Development</a>
+                  <a href="#seo">SEO</a>
+              </div>
+          </div>
+
+          <!-- Second Dropdown -->
+          <div class="dropdown">
+              <button class="dropbtn">Register <i class="fa-solid fa-chevron-down" style="font-size: 11px; margin-left: 5px;"></i></button>
+              <div class="dropdown-content">
+                <a href="register.html">Teacher</a>
+                  <a href="#soft">Student</a>
+                  <a href="#hard">Parents</a>
+                  <a href="#cloud">Principal</a>
+                  <a href="#soft">404</a>
+              </div>
+          </div>
+
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+      </div>
+
+      <div class="nav-icons">
+        <div class="icon-box">
+          <i class="fa-regular fa-heart"></i>
+          <div class="badge">0</div>
+        </div>
+        <div class="icon-box">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <div class="badge">2</div>
+        </div>
+        <button class="admin-btn">
+          Admin <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+<h2 class="link-btn1">SUBMIT MARKS</h2>
+
+<input  class="link-btn2" type="email" id="email" placeholder="Email" ><br><br>
 <input type="password" id="password" placeholder="Password"><br><br>
 
 <button onclick="login()">Login</button>
@@ -38,5 +139,114 @@ function login() {
 }
 </script>
 
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <!-- ABOUT -->
+      <div class="footer-about">
+        <div class="footer-logo">
+          <i class="fa-solid fa-graduation-cap"></i>
+          MERO RESULT
+        </div>
+        <p>
+          Where knowledge meets creativity and dreams take flight.
+          We are committed to nurturing young minds through quality
+          education, strong values, and innovative learning.
+        </p>
+        <div class="footer-social">
+          <i class="fa-brands fa-facebook-f"></i>
+          <i class="fa-brands fa-x-twitter"></i>
+          <i class="fa-brands fa-instagram"></i>
+          <i class="fa-brands fa-linkedin-in"></i>
+        </div>
+      </div>
+
+      <!-- COMPANY -->
+      <div>
+        <h2 class="footer-title">Company</h2>
+        <ul class="footer-links">
+          <li>- About Us</li>
+          <li>- Knowledge Base</li>
+          <li>- Affiliate Program</li>
+          <li>- Community</li>
+          <li>- Support Team</li>
+        </ul>
+      </div>
+
+      <!-- CONTACT -->
+      <div>
+        <h2 class="footer-title">Contact Info</h2>
+        <div class="contact-item">
+          <i class="fa-solid fa-mobile-screen-button"></i>
+          <div>
+            <h4>Phone number</h4>
+            <p>+977 986-1348563</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-regular fa-envelope"></i>
+          <div>
+            <h4>Email Address</h4>
+            <p>arjun99034@gmail.com</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-regular fa-map"></i>
+          <div>
+            <h4>Office Address</h4>
+            <p>Mirchaiya-05, Siraha</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- APP -->
+      <div>
+        <h2 class="footer-title">Download App</h2>
+        <p class="app-text">
+          Download our app from app store and google play store.
+        </p>
+        <img class="store-btn" src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store">
+        <br>
+        <img class="store-btn" src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play">
+      </div>
+    </div>
+
+    <!-- BOTTOM FOOTER -->
+    <div class="bottom-footer">
+      <div>
+        © 2026. All Rights Reserved By Developer : Distributed By Arjun Singh
+      </div>
+      <div class="bottom-links">
+        <span>Terms of use</span>
+        <span>Privacy Policy</span>
+        <span>Cookie Policy</span>
+      </div>
+    </div>
+  </footer>
+<script>
+function login() {
+  var data = new FormData();
+  data.append("action", "login");
+  data.append("email", document.getElementById("email").value);
+  data.append("password", document.getElementById("password").value);
+
+  fetch("https://script.google.com/macros/s/AKfycbzhI9ZKqwSgMHnPXNuzMdQUJ79TMKfkZXSe4WZQP4VoHzecqLL7aSLsupSFmVFw7ZDEkQ/exec", {
+    method: "POST",
+    body: data
+  })
+.then(res => res.json())
+.then(data => {
+  console.log("Response:", data);
+
+  document.getElementById("msg").innerText = data.result;
+
+  if (data.result === "Login Success") {
+    window.location.href = "index1.html";
+  }
+});
+}
+</script>    
 </body>
 </html>

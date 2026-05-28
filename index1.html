@@ -10,9 +10,103 @@ input, select, button { width:100%; padding:10px; margin-top:10px; }
 button { background:green; color:white; border:none; }
 </style>
 
+ <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+
 </head>
 
 <body>
+
+  <!-- TOP HEADER -->
+  <div class="top-bar">
+    <div class="top-left">
+      <div class="top-item">
+        <i class="fa-solid fa-mobile-screen-button"></i>
+        <span>+977 9861348563</span>
+      </div>
+      <div class="top-item">
+        <i class="fa-regular fa-envelope"></i>
+        <span>arjun99034@gmail.com</span>
+      </div>
+      <div class="top-item">
+        <i class="fa-regular fa-clock"></i>
+        <span>Sun to Fri Open: 24 Hours</span>
+      </div>
+    </div>
+    <div class="top-right">
+      <div class="social-icons">
+        <i class="fa-brands fa-facebook-f"></i>
+        <i class="fa-brands fa-x-twitter"></i>
+        <i class="fa-brands fa-instagram"></i>
+        <i class="fa-brands fa-linkedin-in"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    
+    <!-- Permanent Header row for mobile screens -->
+    <div class="nav-header">
+      <div class="logo">
+        <i class="fa-solid fa-graduation-cap"></i>
+        MERO RESULT
+      </div>
+
+      <div class="menu-toggle" id="menuToggle">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+    </div>
+
+    <!-- Toggle Content Area -->
+    <div class="nav-container" id="navContainer">
+      <div class="nav-links-wrapper">
+          <a href="index.html">Home</a>
+          <a href="login.html">Mark Entry</a>
+
+          <!-- First Dropdown -->
+          <div class="dropdown">
+              <button class="dropbtn">Services <i class="fa-solid fa-chevron-down" style="font-size: 11px; margin-left: 5px;"></i></button>
+              <div class="dropdown-content">
+                  <a href="#web">Web Development</a>
+                  <a href="#app">App Development</a>
+                  <a href="#seo">SEO</a>
+              </div>
+          </div>
+
+          <!-- Second Dropdown -->
+          <div class="dropdown">
+              <button class="dropbtn">Register <i class="fa-solid fa-chevron-down" style="font-size: 11px; margin-left: 5px;"></i></button>
+              <div class="dropdown-content">
+                <a href="register.html">Teacher</a>
+                  <a href="#soft">Student</a>
+                  <a href="#hard">Parents</a>
+                  <a href="#cloud">Principal</a>
+                  <a href="#soft">404</a>
+              </div>
+          </div>
+
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+      </div>
+
+      <div class="nav-icons">
+        <div class="icon-box">
+          <i class="fa-regular fa-heart"></i>
+          <div class="badge">0</div>
+        </div>
+        <div class="icon-box">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <div class="badge">2</div>
+        </div>
+        <button class="admin-btn">
+          Admin <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
 
 <div class="container">
 
@@ -66,10 +160,10 @@ const subjectSelect = document.getElementById("subjectSelect");
 
 // ✅ SUBJECT MAP (COMPLETE)
 const subjectMap = {
-  "Class 10":["English","Math","Science","Computer"],
-  "Class 9":["English","Math","Science","Computer"],
-  "Class 8":["English","Math","Science","Computer"],
-  "Class 7":["English","Math","Science","Computer"],
+  "Class 10":["ENGLISH","NEPALI","MATH","SCIENCE","SOCIAL","OPT MATH","Computer"],
+  "Class 9":["ENGLISH","NEPALI","MATH","SCIENCE","SOCIAL","OPT MATH","Computer"],
+  "Class 8":["ENGLISH","NEPALI","MATH","SCIENCE","SOCIAL","OPT MATH","Computer"],
+  "Class 7":["ENGLISH","NEPALI","MATH","SCIENCE","SOCIAL","OPT MATH","Computer"],
   "Class 6":["English","Math","Science","Computer"],
 
   "Class 5A":["English","Math","Science","Computer"],

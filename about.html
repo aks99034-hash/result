@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us - Mero Result</title>
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#f5f5f5;
+      color:#111;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    ul{
+      list-style:none;
+    }
+
+    /* PUSHES FOOTER TO BOTTOM */
+    .main-content {
+      flex: 1;
+    }
+
+    /* TOP HEADER */
+    .top-bar{
+      background:#2f6df6;
+      color:#fff;
+      padding:10px 30px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      font-size:14px;
+    }
+
+    .top-left,
+    .top-right{
+      display:flex;
+      align-items:center;
+      gap:35px;
+      flex-wrap:wrap;
+    }
+
+    .top-item{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .social-icons{
+      display:flex;
+      gap:18px;
+      font-size:13px;
+    }
+
+    /* MAIN NAVBAR OUTER CONTAINER */
+    .navbar{
+      background:#fff;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:15px 35px;
+      box-shadow:0 1px 4px rgba(0,0,0,0.05);
+      position:relative;
+      z-index: 1000;
+    }
+
+    /* PERMANENT TOP ROW FOR LOGO AND HAMBURGER MENU */
+    .nav-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-size:20px;
+      font-weight:700;
+      color:#111;
+      flex-shrink: 0; 
+      white-space: nowrap; 
+    }
+
+    .logo i{
+      color:#2f6df6;
+      font-size:26px;
+      flex-shrink: 0;
+    }
+
+    /* LINKS & ICONS INNER HOLDER */
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-grow: 1;
+      margin-left: 40px;
+    }
+
+    .nav-links-wrapper{
+      display:flex;
+      align-items:center;
+      gap:15px;
+    }
+
+    .nav-links-wrapper a, .dropbtn {
+      font-size: 15px;
+      font-weight: 500;
+      color: #333;
+      padding: 10px 15px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-radius: 4px;
+    }
+
+    .nav-links-wrapper a:hover, .dropdown:hover .dropbtn, .dropdown.active .dropbtn {
+      color: #2f6df6;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #fff;
+      min-width: 180px;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+      z-index: 2000;
+      border-radius: 4px;
+      border-top: 3px solid #2f6df6;
+      padding: 5px 0;
+    }
+
+    .dropdown-content a {
+      color: #333;
+      padding: 10px 15px;
+      display: block;
+      width: 100%;
+      text-align: left;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #f5f5f5;
+      color: #2f6df6;
+    }
+
+    @media(min-width: 993px) {
+      .dropdown:hover .dropdown-content {
+        display: block;
+      }
+    }
+
+    .nav-icons{
+      display:flex;
+      align-items:center;
+      gap:20px;
+    }
+
+    .icon-box{
+      position:relative;
+      font-size:20px;
+      cursor:pointer;
+    }
+
+    .badge{
+      position:absolute;
+      top:-10px;
+      right:-10px;
+      background:#2f6df6;
+      color:#fff;
+      width:18px;
+      height:18px;
+      border-radius:50%;
+      font-size:11px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .admin-btn{
+      border:2px solid #2f6df6;
+      padding:10px 22px;
+      border-radius:30px;
+      background:#fff;
+      color:#111;
+      font-weight:600;
+      cursor:pointer;
+      transition:.3s;
+    }
+
+    .admin-btn:hover{
+      background:#2f6df6;
+      color:#fff;
+    }
+
+    .menu-toggle{
+      display:none;
+      font-size:24px;
+      cursor:pointer;
+      color: #111;
+      padding: 5px;
+      flex-shrink: 0;
+    }
+
+    /* ABOUT BANNER SECTION */
+    .page-title-section {
+      background: linear-gradient(135deg, #2f6df6 0%, #1a52cf 100%);
+      color: #fff;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .page-title-section h1 {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .page-title-section p {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    /* WHO WE ARE SECTION */
+    .about-story {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .story-image img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    }
+
+    .story-text h2 {
+      font-size: 28px;
+      color: #0d1b4c;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .story-text h2::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: #2f6df6;
+      margin-top: 10px;
+    }
+
+    .story-text p {
+      color: #555;
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 15px;
+    }
+
+    /* SECTION 2: METRICS / ARCHITECTURE STATS */
+    .about-stats {
+      background: #fff;
+      padding: 60px 20px;
+      border-top: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+    }
+
+    .stats-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      text-align: center;
+    }
+
+    .stat-item h3 {
+      font-size: 38px;
+      color: #2f6df6;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .stat-item p {
+      font-size: 14px;
+      color: #666;
+      font-weight: 500;
+    }
+
+    /* CORE VALUES SECTION */
+    .about-values {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-header h2 {
+      font-size: 28px;
+      color: #0d1b4c;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: #666;
+      font-size: 15px;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .value-card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+      border: 1px solid #edf2f7;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .value-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .value-card .value-icon {
+      background: #eaf1ff;
+      color: #2f6df6;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      margin: 0 auto 20px;
+    }
+
+    .value-card h3 {
+      font-size: 18px;
+      color: #0d1b4c;
+      margin-bottom: 12px;
+    }
+
+    .value-card p {
+      color: #555;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* SECTION 4: MANAGEMENT / CONTRIBUTORS PREVIEW */
+    .about-team {
+      background: #fff;
+      padding: 80px 20px;
+      perspective: 1000px; /* Crucial for realistic 3D transitions */
+    }
+
+    .team-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    /* 3D Interactive Card Setup */
+    .team-card {
+      background: #f8fafc;
+      border-radius: 16px;
+      overflow: hidden;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+    }
+
+    /* Image Wrapper with Icon Zoom Control */
+    .team-img-wrapper {
+      background: #cbd5e1;
+      height: 250px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #64748b;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .team-img-wrapper i.main-avatar-icon {
+      font-size: 50px;
+      transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+      will-change: transform;
+    }
+
+    /* Zoom behavior on card hover */
+    .team-card:hover {
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.08);
+    }
+
+    .team-card:hover .team-img-wrapper i.main-avatar-icon {
+      transform: scale(1.25) translateZ(30px); /* Pops the icon outwards */
+    }
+
+    .team-info {
+      padding: 25px 20px;
+      transform: translateZ(20px); /* Gives content real depth layers */
+    }
+
+    .team-info h3 {
+      font-size: 19px;
+      color: #0d1b4c;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .team-info p {
+      color: #2f6df6;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .team-socials {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .team-socials a {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #64748b;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .team-socials a:hover {
+      background: #2f6df6;
+      color: #fff;
+      border-color: #2f6df6;
+      transform: scale(1.1);
+    }
+
+    /* FOOTER */
+    footer{
+      background:#fff;
+      padding:50px 40px 20px;
+      border-top: 1px solid #eee;
+    }
+
+    .footer-container{
+      display:grid;
+      grid-template-columns:2fr 1.2fr 1.5fr 1.5fr;
+      gap:50px;
+    }
+
+    .footer-logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-size:20px;
+      font-weight:700;
+      margin-bottom:20px;
+    }
+
+    .footer-logo i{
+      color:#2f6df6;
+      font-size:26px;
+    }
+
+    .footer-about p{
+      color:#444;
+      line-height:1.9;
+      font-size:15px;
+      margin-bottom:25px;
+      max-width:320px;
+    }
+
+    .footer-social{
+      display:flex;
+      gap:15px;
+    }
+
+    .footer-social i{
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      background:#fff;
+      border:1px solid #ddd;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      cursor:pointer;
+      transition:.3s;
+    }
+
+    .footer-social i:hover{
+      background:#2f6df6;
+      color:#fff;
+    }
+
+    .footer-title{
+      font-size:20px;
+      font-weight:700;
+      margin-bottom:22px;
+      color:#0d1b4c;
+    }
+
+    .footer-links li{
+      margin-bottom:15px;
+      color:#222;
+      font-size:15px;
+      cursor:pointer;
+    }
+
+    .footer-links li:hover{
+      color:#2f6df6;
+    }
+
+    .contact-item{
+      display:flex;
+      gap:15px;
+      margin-bottom:22px;
+    }
+
+    .contact-item i{
+      color:#2f6df6;
+      font-size:24px;
+      margin-top:3px;
+    }
+
+    .contact-item h4{
+      font-size:16px;
+      margin-bottom:5px;
+      color:#0d1b4c;
+    }
+
+    .contact-item p{
+      color:#444;
+      font-size:15px;
+    }
+
+    .app-text{
+      color:#444;
+      line-height:1.8;
+      margin-bottom:20px;
+      max-width:230px;
+    }
+
+    .store-btn{
+      width:140px;
+      margin-bottom:12px;
+      cursor:pointer;
+    }
+
+    .bottom-footer{
+      border-top:1px solid #ddd;
+      margin-top:40px;
+      padding-top:20px;
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:20px;
+      color:#333;
+      font-size:14px;
+    }
+
+    .bottom-links{
+      display:flex;
+      gap:25px;
+    }
+
+    /* RESPONSIVE LAYOUT QUERIES */
+    @media(max-width:992px){
+      .navbar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px 20px;
+      }
+
+      .nav-header {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .menu-toggle{
+        display:block;
+      }
+
+      .nav-container{
+        display:none;
+        width:100%;
+        flex-direction:column;
+        align-items: flex-start;
+        gap: 15px;
+        margin-top:15px;
+        margin-left: 0;
+        border-top: 1px solid #eee;
+        padding-top: 15px;
+      }
+
+      .nav-container.active{
+        display:flex;
+      }
+
+      .nav-links-wrapper {
+        flex-direction: column;
+        width: 100%;
+        align-items: flex-start;
+        gap: 5px;
+      }
+
+      .nav-links-wrapper a, .dropdown, .dropbtn {
+        width: 100%;
+        text-align: left;
+      }
+
+      .nav-links-wrapper a {
+        padding: 10px 0;
+      }
+
+      .dropbtn {
+        padding: 10px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .dropdown-content {
+        position: relative;
+        box-shadow: none;
+        width: 100%;
+        background-color: #f9f9f9;
+        padding-left: 15px;
+        border-left: 2px solid #2f6df6;
+        border-top: none;
+      }
+
+      .dropdown.active .dropdown-content {
+        display: block;
+      }
+
+      .nav-icons {
+        width: 100%;
+        justify-content: space-between;
+        margin-top: 10px;
+        padding-top: 15px;
+        border-top: 1px solid #eee;
+      }
+
+      .about-story {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .values-grid, .team-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-container{
+        grid-template-columns:1fr 1fr;
+        gap: 30px;
+      }
+    }
+
+    @media(max-width:768px){
+      .top-bar{
+        gap:12px;
+        justify-content:center;
+        text-align:center;
+        padding: 10px;
+      }
+
+      .top-left, .top-right{
+        justify-content:center;
+        gap: 15px;
+      }
+
+      .footer-container{
+        grid-template-columns:1fr;
+      }
+
+      .bottom-footer{
+        flex-direction:column;
+        text-align:center;
+      }
+
+      .bottom-links{
+        justify-content:center;
+      }
+    }
+
+    @media(max-width:480px) {
+      .navbar {
+        padding: 12px 15px;
+      }
+      
+      .logo {
+        font-size: 18px;
+      }
+
+      .logo i {
+        font-size: 22px;
+      }
+
+      .page-title-section {
+        padding: 40px 15px;
+      }
+
+      .page-title-section h1 {
+        font-size: 28px;
+      }
+
+      .stats-container, .values-grid, .team-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .team-grid {
+        gap: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <div class="top-bar">
+    <div class="top-left">
+      <div class="top-item">
+        <i class="fa-solid fa-mobile-screen-button"></i>
+        <span>+977 9861348563</span>
+      </div>
+      <div class="top-item">
+        <i class="fa-regular fa-envelope"></i>
+        <span>arjun99034@gmail.com</span>
+      </div>
+      <div class="top-item">
+        <i class="fa-regular fa-clock"></i>
+        <span>Sun to Fri Open: 24 Hours</span>
+      </div>
+    </div>
+    <div class="top-right">
+      <div class="social-icons">
+        <i class="fa-brands fa-facebook-f"></i>
+        <i class="fa-brands fa-x-twitter"></i>
+        <i class="fa-brands fa-instagram"></i>
+        <i class="fa-brands fa-linkedin-in"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <nav class="navbar">
+    <div class="nav-header">
+      <div class="logo">
+        <i class="fa-solid fa-graduation-cap"></i>
+        MERO RESULT
+      </div>
+      <div class="menu-toggle" id="menuToggle">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+    </div>
+
+    <div class="nav-container" id="navContainer">
+      <div class="nav-links-wrapper">
+          <a href="index.html">Home</a>
+          <a href="#mark-entry">Mark Entry</a>
+
+          <div class="dropdown">
+              <button class="dropbtn">Services <i class="fa-solid fa-chevron-down" style="font-size: 11px; margin-left: 5px;"></i></button>
+              <div class="dropdown-content">
+                  <a href="#web">Web Development</a>
+                  <a href="#app">App Development</a>
+                  <a href="#seo">SEO</a>
+              </div>
+          </div>
+
+          <div class="dropdown">
+              <button class="dropbtn">Register <i class="fa-solid fa-chevron-down" style="font-size: 11px; margin-left: 5px;"></i></button>
+              <div class="dropdown-content">
+                  <a href="#soft">Software</a>
+                  <a href="#hard">Hardware</a>
+                  <a href="#cloud">Cloud Services</a>
+              </div>
+          </div>
+
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="nav-icons">
+        <div class="icon-box">
+          <i class="fa-regular fa-heart"></i>
+          <div class="badge">0</div>
+        </div>
+        <div class="icon-box">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <div class="badge">2</div>
+        </div>
+        <button class="admin-btn">
+          Admin <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN ABOUT CONTENT SECTION -->
+  <div class="main-content">
+    
+    <section class="page-title-section">
+      <h1>About Our Platform</h1>
+      <p>Empowering schools, instructors, and students with robust data management solutions.</p>
+    </section>
+
+    <!-- SECTION 1: STORY AND OBJECTIVE -->
+    <section class="about-story">
+      <div class="story-image">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=600&auto=format&fit=crop" alt="Digital Dashboard Workspace">
+      </div>
+      <div class="story-text">
+        <h2>Who We Are</h2>
+        <p>Mero Result is an innovative, centralized data portal dedicated to modernizing result aggregation and academic reporting systems across schools. We bridge the gap between heavy administrative tasks and smooth user-centric software execution.</p>
+        <p>Our tools allow computer instructors and administrators to register data, handle complex mark metrics seamlessly, and synchronize structural updates across custom platforms directly, ensuring precision on both desktop and mobile screens.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: METRICS / ARCHITECTURE STATS (Scroll Triggered Count) -->
+    <section class="about-stats">
+      <div class="stats-container" id="statsContainer">
+        
+        <div class="stat-item">
+          <!-- The JavaScript targets data-target values dynamically -->
+          <h3 class="counter-number" data-target="50" data-suffix="+">0+</h3>
+          <p>Partner Schools</p>
+        </div>
+        
+        <div class="stat-item">
+          <h3 class="counter-number" data-target="15000" data-suffix="+">0+</h3>
+          <p>Active Students</p>
+        </div>
+        
+        <div class="stat-item">
+          <h3 class="counter-number" data-target="99.9" data-suffix="%">0%</h3>
+          <p>Data Synchronization</p>
+        </div>
+        
+        <div class="stat-item">
+          <h3 class="counter-number" data-target="24" data-suffix="/7">0/7</h3>
+          <p>Support Access</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3: VALUES GRID -->
+    <section class="about-values">
+      <div class="section-header">
+        <h2>Our Core Values</h2>
+        <p>The foundations driving our product pipeline and client management processes.</p>
+      </div>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>Reliability</h3>
+          <p>We ensure school grades and marks data persist precisely without layout alterations or server-side dropouts.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon"><i class="fa-solid fa-bolt"></i></div>
+          <h3>Efficiency</h3>
+          <p>Eliminating complex administrative layouts via lightning-fast configurations optimized for instant retrieval.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <h3>Innovation</h3>
+          <p>Crafting interactive web designs and desktop systems equipped with cross-platform synchronization elements.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: MANAGEMENT / CONTRIBUTORS PREVIEW (3D Tilt & Icon Zoom Effect) -->
+    <section class="about-team">
+      <div class="team-container">
+        <div class="section-header">
+          <h2>Our Leadership Team</h2>
+          <p>Meet the minds crafting custom digital infrastructures for modern educational sectors.</p>
+        </div>
+        <div class="team-grid">
+          
+          <!-- Team Member Card 1 -->
+          <div class="team-card">
+            <div class="team-img-wrapper">
+              <i class="fa-regular fa-user main-avatar-icon"></i>
+            </div>
+            <div class="team-info">
+              <h3>Arjun Singh</h3>
+              <p>Lead System Architect & Developer</p>
+              <div class="team-socials">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-regular fa-envelope"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Team Member Card 2 -->
+          <div class="team-card">
+            <div class="team-img-wrapper">
+              <i class="fa-regular fa-user main-avatar-icon"></i>
+            </div>
+            <div class="team-info">
+              <h3>S. P. Mahato</h3>
+              <p>Managing Director</p>
+              <div class="team-socials">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-regular fa-envelope"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Team Member Card 3 -->
+          <div class="team-card">
+            <div class="team-img-wrapper">
+              <i class="fa-regular fa-user main-avatar-icon"></i>
+            </div>
+            <div class="team-info">
+              <h3>Technical Support</h3>
+              <p>Operations Specialist</p>
+              <div class="team-socials">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"><i class="fa-regular fa-envelope"></i></a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- MAIN SYSTEM FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-about">
+        <div class="footer-logo">
+          <i class="fa-solid fa-graduation-cap"></i>
+          MERO RESULT
+        </div>
+        <p>
+          Where knowledge meets creativity and dreams take flight.
+          We are committed to nurturing young minds through quality
+          education, strong values, and innovative learning.
+        </p>
+        <div class="footer-social">
+          <i class="fa-brands fa-facebook-f"></i>
+          <i class="fa-brands fa-x-twitter"></i>
+          <i class="fa-brands fa-instagram"></i>
+          <i class="fa-brands fa-linkedin-in"></i>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="footer-title">Company</h2>
+        <ul class="footer-links">
+          <li>- About Us</li>
+          <li>- Knowledge Base</li>
+          <li>- Affiliate Program</li>
+          <li>- Community</li>
+          <li>- Support Team</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-title">Contact Info</h2>
+        <div class="contact-item">
+          <i class="fa-solid fa-mobile-screen-button"></i>
+          <div>
+            <h4>Phone number</h4>
+            <p>+977 986-1348563</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-regular fa-envelope"></i>
+          <div>
+            <h4>Email Address</h4>
+            <p>arjun99034@gmail.com</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-regular fa-map"></i>
+          <div>
+            <h4>Office Address</h4>
+            <p>Mirchaiya-05, Siraha</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="footer-title">Download App</h2>
+        <p class="app-text">Download our app from app store and google play store.</p>
+        <img class="store-btn" src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store"><br>
+        <img class="store-btn" src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play">
+      </div>
+    </div>
+
+    <div class="bottom-footer">
+      <div>© 2026. All Rights Reserved By Developer : Distributed By Arjun Singh</div>
+      <div class="bottom-links">
+        <span>Terms of use</span>
+        <span>Privacy Policy</span>
+        <span>Cookie Policy</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DYNAMIC INTERACTIVE SCRIPTS -->
+  <script>
+    /* ==========================================================================
+       1. HAMBURGER DROPDOWN LOGIC
+       ========================================================================== */
+    const menuToggle = document.getElementById("menuToggle");
+    const navContainer = document.getElementById("navContainer");
+
+    menuToggle.addEventListener("click", () => {
+      navContainer.classList.toggle("active");
+    });
+
+    const dropdowns = document.querySelectorAll(".dropdown");
+    dropdowns.forEach(dropdown => {
+      const dropBtn = dropdown.querySelector(".dropbtn");
+      dropBtn.addEventListener("click", (e) => {
+        if (window.innerWidth <= 992) {
+          e.preventDefault();
+          dropdown.classList.toggle("active");
+        }
+      });
+    });
+
+    /* ==========================================================================
+       2. SCROLL INTEGRATION INTERSECTION OBSERVER FOR SECTION 2 COUNTERS
+       ========================================================================== */
+    const counterElements = document.querySelectorAll('.counter-number');
+    
+    const runCounterAnimate = (element) => {
+      const targetValue = parseFloat(element.getAttribute('data-target'));
+      const suffix = element.getAttribute('data-suffix') || "";
+      const isDecimal = targetValue % 1 !== 0;
+      
+      let initialCount = 0;
+      const animationSpeedDuration = 2000; // Animation running duration: 2 seconds
+      const frameRateInterval = 1000 / 60; // 60 updates per second
+      const totalSteps = animationSpeedDuration / frameRateInterval;
+      const countIncrementStep = targetValue / totalSteps;
+
+      const updateCountNumber = () => {
+        initialCount += countIncrementStep;
+        if (initialCount < targetValue) {
+          if (isDecimal) {
+            element.innerText = initialCount.toFixed(1) + suffix;
+          } else {
+            element.innerText = Math.floor(initialCount).toLocaleString() + suffix;
+          }
+          setTimeout(updateCountNumber, frameRateInterval);
+        } else {
+          // Absolute fallback assignment to avoid floating-point math cuts
+          element.innerText = targetValue.toLocaleString() + suffix;
+        }
+      };
+      updateCountNumber();
+    };
+
+    // Trigger animation only when metrics wrapper crosses viewport lines
+    const sectionObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          counterElements.forEach(el => runCounterAnimate(el));
+          observer.unobserve(entry.target); // Unobserves to prevent infinite loop triggers
+        }
+      });
+    }, { threshold: 0.3 });
+
+    const statsSection = document.getElementById('statsContainer');
+    if (statsSection) {
+      sectionObserver.observe(statsSection);
+    }
+
+    /* ==========================================================================
+       3. ADVANCED JAVASCRIPT MOUSE TILT EFFECT FOR SECTION 4 MANAGEMENT CARDS
+       ========================================================================== */
+    const teamCards = document.querySelectorAll('.team-card');
+
+    teamCards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        // Run only on desktop viewports for ideal processing efficiency
+        if (window.innerWidth > 992) {
+          const boundingRectangle = card.getBoundingClientRect();
+          
+          // Calculate horizontal and vertical position vectors from center point (0 to 1 scaling range)
+          const positionX = (e.clientX - boundingRectangle.left) / boundingRectangle.width - 0.5;
+          const positionY = (e.clientY - boundingRectangle.top) / boundingRectangle.height - 0.5;
+          
+          // Max rotation boundary limit vectors (15 degrees distortion max limit)
+          const angleRotationX = positionY * -15;
+          const angleRotationY = positionX * 15;
+          
+          card.style.transform = `rotateX(${angleRotationX}deg) rotateY(${angleRotationY}deg) translateY(-8px)`;
+        }
+      });
+
+      // Clear layout adjustments instantly upon mouse exit bounds tracking lines
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = `rotateX(0deg) rotateY(0deg) translateY(0px)`;
+      });
+    });
+  </script>
+
+</body>
+</html>

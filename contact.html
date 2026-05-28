@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us - Mero Result</title>
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+
+
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <div class="top-bar">
+    <div class="top-left">
+      <div class="top-item">
+        <i class="fa-solid fa-mobile-screen-button"></i>
+        <span>+977 9861348563</span>
+      </div>
+      <div class="top-item">
+        <i class="fa-regular fa-envelope"></i>
+        <span>arjun99034@gmail.com</span>
+      </div>
+      <div class="top-item">
+        <i class="fa-regular fa-clock"></i>
+        <span>Sun to Fri Open: 24 Hours</span>
+      </div>
+    </div>
+    <div class="top-right">
+      <div class="social-icons">
+        <i class="fa-brands fa-facebook-f"></i>
+        <i class="fa-brands fa-x-twitter"></i>
+        <i class="fa-brands fa-instagram"></i>
+        <i class="fa-brands fa-linkedin-in"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <nav class="navbar">
+    <div class="nav-header">
+      <div class="logo">
+        <i class="fa-solid fa-graduation-cap"></i>
+        MERO RESULT
+      </div>
+      <div class="menu-toggle" id="menuToggle">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+    </div>
+
+    <div class="nav-container" id="navContainer">
+      <div class="nav-links-wrapper">
+          <a href="index.html">Home</a>
+          <a href="#mark-entry">Mark Entry</a>
+
+          <div class="dropdown">
+              <button class="dropbtn">Services <i class="fa-solid fa-chevron-down" style="font-size: 11px; margin-left: 5px;"></i></button>
+              <div class="dropdown-content">
+                  <a href="#web">Web Development</a>
+                  <a href="#app">App Development</a>
+                  <a href="#seo">SEO</a>
+              </div>
+          </div>
+
+          <div class="dropdown">
+              <button class="dropbtn">Register <i class="fa-solid fa-chevron-down" style="font-size: 11px; margin-left: 5px;"></i></button>
+              <div class="dropdown-content">
+                  <a href="#soft">Software</a>
+                  <a href="#hard">Hardware</a>
+                  <a href="#cloud">Cloud Services</a>
+              </div>
+          </div>
+
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="nav-icons">
+        <div class="icon-box">
+          <i class="fa-regular fa-heart"></i>
+          <div class="badge">0</div>
+        </div>
+        <div class="icon-box">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <div class="badge">2</div>
+        </div>
+        <button class="admin-btn">
+          Admin <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN PAGE CONTENT WRAPPER -->
+  <div class="main-content">
+    
+    <section class="page-title-section">
+      <h1>Contact Us</h1>
+      <p>Have questions? We are ready to help you grow and manage your school data smoothly.</p>
+    </section>
+
+    <main class="contact-wrapper">
+      <!-- INFO CARDS -->
+      <section class="info-container">
+        <div class="info-card">
+          <div class="icon-box"><i class="fa-solid fa-location-dot"></i></div>
+          <div>
+            <h3>Office Address</h3>
+            <p>Mirchaiya-05, Siraha<br>Madhesh Province, Nepal</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="icon-box"><i class="fa-solid fa-phone-volume"></i></div>
+          <div>
+            <h3>Phone Number</h3>
+            <p>+977 986-1348563<br>Available Sun - Fri (24 hrs)</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="icon-box"><i class="fa-regular fa-envelope"></i></div>
+          <div>
+            <h3>Email Address</h3>
+            <p>arjun99034@gmail.com<br>support@meroresult.com</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT FORM -->
+      <section class="form-container">
+        <h2>Send Us a Message</h2>
+        <p class="subtitle">Fill out this quick form and our support team will reach back out to you shortly.</p>
+        
+        <form action="#" method="POST">
+          <div class="form-grid">
+            <div class="input-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" placeholder="John Doe" required />
+            </div>
+            <div class="input-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="example@gmail.com" required />
+            </div>
+            <div class="input-group full-width">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" placeholder="How can we help you?" required />
+            </div>
+            <div class="input-group full-width">
+              <label for="message">Your Message</label>
+              <textarea id="message" rows="5" placeholder="Write your inquiry details here..." required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="submit-btn">
+            Send Message <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <!-- MAP LAYOUT -->
+    <section class="map-section">
+      <div class="map-container">
+<!-- GOOGLE MAPS LAYOUT CONTAINER -->
+<section class="map-section">
+  <div class="map-container">
+    
+    <iframe
+      src="https://www.google.com/maps?q=Mirchaiya,Siraha,Nepal&output=embed"
+      width="100%"
+      height="450"
+      style="border:0;"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+
+  </div>
+</section>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- MAIN SYSTEM FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-about">
+        <div class="footer-logo">
+          <i class="fa-solid fa-graduation-cap"></i>
+          MERO RESULT
+        </div>
+        <p>
+          Where knowledge meets creativity and dreams take flight.
+          We are committed to nurturing young minds through quality
+          education, strong values, and innovative learning.
+        </p>
+        <div class="footer-social">
+          <i class="fa-brands fa-facebook-f"></i>
+          <i class="fa-brands fa-x-twitter"></i>
+          <i class="fa-brands fa-instagram"></i>
+          <i class="fa-brands fa-linkedin-in"></i>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="footer-title">Company</h2>
+        <ul class="footer-links">
+          <li>- About Us</li>
+          <li>- Knowledge Base</li>
+          <li>- Affiliate Program</li>
+          <li>- Community</li>
+          <li>- Support Team</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-title">Contact Info</h2>
+        <div class="contact-item">
+          <i class="fa-solid fa-mobile-screen-button"></i>
+          <div>
+            <h4>Phone number</h4>
+            <p>+977 986-1348563</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-regular fa-envelope"></i>
+          <div>
+            <h4>Email Address</h4>
+            <p>arjun99034@gmail.com</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-regular fa-map"></i>
+          <div>
+            <h4>Office Address</h4>
+            <p>Mirchaiya-05, Siraha</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="footer-title">Download App</h2>
+        <p class="app-text">Download our app from app store and google play store.</p>
+        <img class="store-btn" src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store"><br>
+        <img class="store-btn" src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play">
+      </div>
+    </div>
+
+    <div class="bottom-footer">
+      <div>© 2026. All Rights Reserved By Developer : Distributed By Arjun Singh</div>
+      <div class="bottom-links">
+        <span>Terms of use</span>
+        <span>Privacy Policy</span>
+        <span>Cookie Policy</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- RESPONSIVE NAV SCRIPTS -->
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navContainer = document.getElementById("navContainer");
+
+    menuToggle.addEventListener("click", () => {
+      navContainer.classList.toggle("active");
+    });
+
+    const dropdowns = document.querySelectorAll(".dropdown");
+    dropdowns.forEach(dropdown => {
+      const dropBtn = dropdown.querySelector(".dropbtn");
+      dropBtn.addEventListener("click", (e) => {
+        if (window.innerWidth <= 992) {
+          e.preventDefault();
+          dropdown.classList.toggle("active");
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
